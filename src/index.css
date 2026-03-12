@@ -1,0 +1,385 @@
+/* ============================================
+   RETRO-VECTORIAL THEME — Asteroids/Arcade Style
+   Fondo negro, líneas wireframe, fósforo verde/cian
+   ============================================ */
+
+@import "tailwindcss";
+
+/* --- Custom Tailwind v4 Theme --- */
+@theme {
+  --color-retro-black: #000000;
+  --color-retro-white: #FFFFFF;
+  --color-retro-green: #39FF14;
+  --color-retro-cyan: #00FFFF;
+  --color-retro-dim: #888888;
+  --color-retro-border: #39FF14;
+
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+}
+
+/* --- Base Styles --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #39FF14 #000000;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  color: #FFFFFF;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Scanlines Overlay ---
+   Simulates CRT scanline effect with repeating gradient */
+.scanlines::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(0deg,
+      rgba(0, 0, 0, 0.15) 0px,
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 3px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.scanlines-print-hide::before {
+  display: none;
+}
+
+/* --- CRT Flicker Effect (subtle) --- */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 255, 255, 0.01);
+  pointer-events: none;
+  z-index: 9998;
+  animation: flicker 0.15s infinite alternate;
+}
+
+@keyframes flicker {
+  0% {
+    opacity: 0.97;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* --- Terminal Cursor Blink --- */
+.cursor-blink::after {
+  content: '█';
+  color: #39FF14;
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* --- Wireframe Card Style --- */
+.wireframe-card {
+  border: 1px solid #39FF14;
+  background: transparent;
+  padding: 1.5rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wireframe-card:hover {
+  border-color: #00FFFF;
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+/* --- Terminal Tag Style --- */
+.terminal-tag {
+  border: 1px solid #39FF14;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.7rem;
+  color: #39FF14;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+.terminal-tag:hover {
+  background: #39FF14;
+  color: #000000;
+}
+
+/* --- Retro Button Style --- */
+.retro-btn {
+  border: 1px solid #39FF14;
+  background: transparent;
+  color: #39FF14;
+  padding: 0.6rem 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.retro-btn:hover {
+  background: #39FF14;
+  color: #000000;
+}
+
+.retro-btn-cyan {
+  border-color: #00FFFF;
+  color: #00FFFF;
+}
+
+.retro-btn-cyan:hover {
+  background: #00FFFF;
+  color: #000000;
+}
+
+/* --- Retro Link --- */
+.retro-link {
+  color: #00FFFF;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.retro-link:hover {
+  border-bottom-color: #00FFFF;
+}
+
+/* --- Section Styling --- */
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #00FFFF;
+  border-bottom: 1px solid #00FFFF;
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+/* --- Timeline Circuit Style --- */
+.timeline-line {
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #39FF14;
+}
+
+.timeline-node {
+  width: 15px;
+  height: 15px;
+  border: 1px solid #39FF14;
+  background: #000000;
+  position: absolute;
+  left: 0;
+  top: 4px;
+  transform: rotate(45deg);
+  transition: all 0.2s ease;
+}
+
+.timeline-node:hover {
+  background: #39FF14;
+  box-shadow: 0 0 6px #39FF14;
+}
+
+/* --- Terminal Table --- */
+.terminal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.terminal-table th {
+  border-bottom: 1px solid #00FFFF;
+  color: #00FFFF;
+  text-align: left;
+  padding: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+.terminal-table td {
+  border-bottom: 1px solid #222222;
+  padding: 0.5rem;
+  color: #FFFFFF;
+  word-break: normal;
+}
+
+.terminal-table tr:hover td {
+  background: rgba(57, 255, 20, 0.05);
+}
+
+@media (max-width: 768px) {
+  .terminal-table,
+  .terminal-table tbody,
+  .terminal-table tr,
+  .terminal-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .terminal-table thead {
+    display: none;
+  }
+
+  .terminal-table tr {
+    margin-bottom: 1rem;
+    border: 1px solid #39FF14;
+    padding: 0.5rem;
+  }
+
+  .terminal-table td {
+    border-bottom: 1px dotted rgba(57, 255, 20, 0.3);
+    padding: 0.25rem 0;
+    text-align: left;
+    position: relative;
+    padding-left: 50%;
+  }
+
+  .terminal-table td:last-child {
+    border-bottom: none;
+  }
+
+  .terminal-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    width: 45%;
+    padding-right: 10px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: #00FFFF;
+    font-weight: bold;
+    font-size: 0.7rem;
+  }
+}
+
+/* --- Scrollbar Styling --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #39FF14;
+  border: 1px solid #000000;
+}
+
+/* --- Selection --- */
+::selection {
+  background: #39FF14;
+  color: #000000;
+}
+
+/* --- Nav active link --- */
+.nav-link {
+  color: #888888;
+  text-decoration: none;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #39FF14;
+  border-bottom-color: #39FF14;
+}
+
+/* --- Print Styles --- */
+@media print {
+  * {
+    background: #ffffff !important;
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+  
+  body {
+    background-color: #ffffff;
+  }
+
+  .scanlines::before,
+  .scanlines::after,
+  .scanlines-print-hide::before,
+  .scanlines-print-hide::after {
+    display: none !important;
+  }
+
+  /* Specific accents override */
+  .text-retro-green, .text-retro-cyan {
+    color: #1a7a00 !important;
+  }
+  
+  h1, h2, h3 {
+    color: #1a7a00 !important;
+  }
+  
+  a {
+    color: #005f5f !important;
+    text-decoration: underline;
+  }
+  
+  .border-retro-green, .border-retro-cyan {
+    border-color: #1a7a00 !important;
+  }
+  
+  /* Reset layout specifics for CV */
+  .cv-page {
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  
+  .cv-container {
+    border: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .border-b {
+    border-bottom: 1px solid #1a7a00 !important;
+  }
+}
